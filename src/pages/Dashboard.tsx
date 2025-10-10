@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from '../lib/api'
+import { Card } from '../components/Card'
 
 export default function Dashboard() {
   const [totais, setTotais] = useState({
@@ -39,41 +40,14 @@ export default function Dashboard() {
   if (error) return <p className="text-center text-red-500 mt-10">{error}</p>
 
   return (
-    <div className="max-w-3xl mx-auto p-6">
-      <h1 className="text-3xl font-semibold mb-10 text-center">📊 Painel de Controle</h1>
+    <div className="max-w-5xl mx-auto p-6">
+      <h1 className="text-3xl font-bold mb-10 text-gray-700 text-center md:text-left">📊 Painel de Controle</h1>
 
-      {/* Grid ajustado: apenas 1 coluna */}
-      <div className="grid grid-cols-1 gap-8">
+      {/* Grid com 3 colunas, usando o Card importado */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <Card title="Alunos Cadastrados" value={totais.alunos} color="blue" />
         <Card title="Aulas de Hoje" value={totais.aulasHoje} color="green" />
         <Card title="Pagamentos Pendentes" value={totais.pendentes} color="red" />
-      </div>
-    </div>
-  )
-}
-
-function Card({
-  title,
-  value,
-  color,
-}: {
-  title: string
-  value: number
-  color: 'blue' | 'green' | 'red'
-}) {
-  const colorMap = {
-    blue: 'bg-blue-600',
-    green: 'bg-green-600',
-    red: 'bg-red-600',
-  }
-
-  return (
-    <div className="bg-white rounded-xl shadow-md p-10 flex flex-col items-center justify-center h-40">
-      <h2 className="text-gray-600 text-lg font-medium mb-3">{title}</h2>
-      <div
-        className={`text-5xl font-bold text-white ${colorMap[color]} rounded-lg px-8 py-4`}
-      >
-        {value}
       </div>
     </div>
   )

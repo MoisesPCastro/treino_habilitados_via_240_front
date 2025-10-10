@@ -30,7 +30,7 @@ export default function Login() {
           <img
             src="/src/assets/logoPrincipalRedondo.png"
             alt="Habilitado Via 240"
-            className="w-24 h-24 object-contain drop-shadow-md"
+            className="w-24 h-24 object-cover rounded-full bg-transparent drop-shadow-md mb-md"
           />
           <h1 className="text-3xl font-bold text-primary-dark tracking-tight">
             Habilitado Via 240

@@ -1,36 +1,42 @@
 import { Link, useLocation } from 'react-router-dom'
 import clsx from 'clsx'
+import { APP_LABELS } from '../constants/labels'
 import { Button } from './Button'
 
 const links = [
-  { to: '/dashboard', label: 'Dashboard' },
-  { to: '/aulas/hoje', label: 'Aulas de Hoje' },
-  { to: '/alunos', label: 'Alunos' },
-  { to: '/pagamentos', label: 'Pagamentos' },
+  { to: '/dashboard', label: APP_LABELS.PAINEL_CONTROLE },
+  { to: '/aulas', label: APP_LABELS.AULAS },
+  { to: '/alunos', label: APP_LABELS.ALUNOS },
+  { to: '/pagamentos', label: APP_LABELS.PAGAMENTOS },
 ]
 
 export function Sidebar() {
   const location = useLocation()
 
   return (
-    <aside className="w-64 h-screen bg-background border-r border-gray-200 flex flex-col items-center p-md justify-between">
-      <div className="flex flex-col items-center w-full">
-        <img
-          src="/src/assets/logoPrincipalRedondo.png"
-          alt="Habilitado Via 240"
-          className="w-24 h-24 object-cover rounded-full bg-transparent drop-shadow-md mb-md"
-        />
+    <aside className="w-64 h-screen bg-gray-800 border-r border-gray-700 flex flex-col justify-between p-4">
+      <div className="flex flex-col w-full">
+        <div className="flex items-center space-x-3 mb-8 border-b border-gray-700 pb-4">
+          <img
+            src="/src/assets/logoPrincipalRedondo.png"
+            alt="Habilitado Via 240"
+            className="w-14 h-14 object-cover rounded-full bg-transparent"
+          />
+          <span className="text-xl font-bold text-white tracking-wider">
+            HABILITADOS
+          </span>
+        </div>
 
-        <nav className="flex flex-col gap-1 w-full">
+        <nav className="flex flex-col gap-2 w-full">
           {links.map((link) => (
             <Link
               key={link.to}
               to={link.to}
               className={clsx(
-                'px-md py-sm rounded-md font-medium transition text-center',
+                'px-4 py-3 rounded-lg font-medium transition text-left text-bse',
                 location.pathname === link.to
-                  ? 'bg-primary text-white shadow-sm'
-                  : 'text-neutral hover:bg-primary-light hover:text-white'
+                  ? 'bg-blue-600 text-white shadow-md'
+                  : 'text-gray-300 hover:bg-gray-700 hover:text-white'
               )}
             >
               {link.label}
@@ -44,11 +50,10 @@ export function Sidebar() {
           localStorage.clear()
           window.location.href = '/'
         }}
-        className="w-full bg-[#7295dfff] text-white font-semibold py-2 rounded-md hover:bg-blue-600 transition"
+        className="w-full bg-red-600 text-white font-semibold py-2 rounded-lg hover:bg-red-700 transition"
       >
-        Sair
+        {APP_LABELS.BUTTON_SAIR}
       </Button>
-    </aside>  
+    </aside>
   )
 }
-  
