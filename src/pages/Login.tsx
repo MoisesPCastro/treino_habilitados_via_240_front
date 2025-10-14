@@ -15,7 +15,7 @@ export default function Login() {
     try {
       const { data } = await api.post('/login', { senha })
       localStorage.setItem('api_token', data.token)
-      window.location.href = '/dashboard'
+      window.location.href = '/painel-controle'
     } catch {
       setError('Senha inválida')
     } finally {
@@ -56,7 +56,7 @@ export default function Login() {
           </Button>
 
           {error && (
-            <p className="text-danger text-center text-sm font-medium">
+            <p className="text-red-600 text-center text-sm font-medium">
               {error}
             </p>
           )}

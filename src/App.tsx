@@ -3,12 +3,15 @@ import type { JSX } from 'react'
 
 import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
-import Aulas from './pages/aulas/Aulas'
-import Pagamentos from './pages/pagamentos/List'
+import Aulas from './pages/aulas/Listar'
+import Pagamentos from './pages/pagamentos/Listar'
 
 import { Layout } from './components/Layout'
-import Alunos from './pages/alunos/listar'
-import CrearAulas from './pages/aulas/CriarAulas'
+import Alunos from './pages/alunos/Listar'
+import CrearAulas from './pages/aulas/Cadastrar'
+import CriarAlunos from './pages/alunos/Cadastrar'
+import CadastrarPagamento from './pages/pagamentos/Cadastrar'
+import GerarDiploma from './pages/GerarDiploma'
 
 function Protected({ children }: { children: JSX.Element }) {
   const token = localStorage.getItem('api_token')
@@ -28,11 +31,14 @@ export default function App() {
             </Protected>
           }
         >
-          <Route path="dashboard" element={<Dashboard />} />
+          <Route path="painel-controle" element={<Dashboard />} />
           <Route path="aulas" element={<Aulas />} />
-          <Route path="/crear/aulas" element={<CrearAulas />} />
+          <Route path="/criar/aulas" element={<CrearAulas />} />
           <Route path="alunos" element={<Alunos />} />
-          <Route path="pagamentos" element={<Pagamentos />} />
+          <Route path="/criar/alunos" element={<CriarAlunos />} />
+          <Route path="/pagamentos" element={<Pagamentos />} />
+          <Route path="/criar/pagamentos" element={<CadastrarPagamento />} />
+          <Route path="/diploma" element={<GerarDiploma />} />
         </Route>
       </Routes>
     </BrowserRouter>

@@ -5,6 +5,7 @@ export const APP_LABELS = {
     AULAS_HOJE: 'Aulas de Hoje',
     PAGAMENTOS: 'Pagamentos',
     BUTTON_SAIR: 'Sair',
+    GERAR_DIPLOMA: 'Gerar Diploma',
 
     // Rótulos dos Cards do Dashboard
     CARD_ALUNOS_CADASTRADOS: 'Alunos Cadastrados',

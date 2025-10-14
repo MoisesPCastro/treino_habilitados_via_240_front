@@ -4,10 +4,11 @@ import { APP_LABELS } from '../constants/labels'
 import { Button } from './Button'
 
 const links = [
-  { to: '/dashboard', label: APP_LABELS.PAINEL_CONTROLE },
-  { to: '/aulas', label: APP_LABELS.AULAS },
+  { to: '/painel-controle', label: APP_LABELS.PAINEL_CONTROLE },
   { to: '/alunos', label: APP_LABELS.ALUNOS },
+  { to: '/aulas', label: APP_LABELS.AULAS },
   { to: '/pagamentos', label: APP_LABELS.PAGAMENTOS },
+  { to: '/diploma', label: APP_LABELS.GERAR_DIPLOMA },
 ]
 
 export function Sidebar() {
@@ -50,7 +51,7 @@ export function Sidebar() {
           localStorage.clear()
           window.location.href = '/'
         }}
-        className="w-full bg-red-600 text-white font-semibold py-2 rounded-lg hover:bg-red-700 transition"
+        className="w-full bg-red-400 text-white font-semibold py-2 rounded-lg hover:bg-red-700 transition"
       >
         {APP_LABELS.BUTTON_SAIR}
       </Button>
