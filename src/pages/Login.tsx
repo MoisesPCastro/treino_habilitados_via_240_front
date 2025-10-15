@@ -33,8 +33,12 @@ export default function Login() {
             className="w-24 h-24 object-cover rounded-full bg-transparent drop-shadow-md mb-md"
           />
           <h1 className="text-3xl font-bold text-primary-dark tracking-tight">
-            Habilitado Via 240
+            Treinamento para
           </h1>
+          <h1 className="text-3xl font-bold text-primary-dark tracking-tight">
+            Habilitados
+          </h1>
+          <h1 className="text-3xl font-bold text-primary-dark tracking-tight">via 240</h1>
         </div>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">

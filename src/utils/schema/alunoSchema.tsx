@@ -10,13 +10,17 @@ export const alunoSchema = z.object({
   endereco: z.string().trim().min(1, 'Endereço é obrigatório'),
   numeroCarteiraHabilitacao: z.string().trim().optional().or(z.literal('')),
   categoriaCnh: z.string().trim().min(1, 'Categoria CNH é obrigatória'),
-  telefone: z.string().trim().min(8, 'Telefone é obrigatório'),
+  telefone: z.string().trim()
+    .min(1, 'Telefone é obrigatório')
+    .transform(val => val.replace(/\D/g, ''))
+    .pipe(
+      z.string().length(11, 'O telefone deve ter exatamente 11 dígitos (DDD + 9 dígitos).')
+    ),
   email: z
     .union([z.string().email('E-mail inválido'), z.literal('')])
     .optional()
     .transform(val => (val === '' ? undefined : val)),
 
-  // ✅ Substituído invalid_type_error por coerce.number()
   totalAulas: z.coerce
     .number()
     .min(1, 'Deve ter pelo menos 1 aula')

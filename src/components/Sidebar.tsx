@@ -2,47 +2,62 @@ import { Link, useLocation } from 'react-router-dom'
 import clsx from 'clsx'
 import { APP_LABELS } from '../constants/labels'
 import { Button } from './Button'
+import { FaChartBar, FaBook } from 'react-icons/fa';
+import { MdPeople, MdPayment, MdVerified, MdExitToApp } from 'react-icons/md';
 
 const links = [
-  { to: '/painel-controle', label: APP_LABELS.PAINEL_CONTROLE },
-  { to: '/alunos', label: APP_LABELS.ALUNOS },
-  { to: '/aulas', label: APP_LABELS.AULAS },
-  { to: '/pagamentos', label: APP_LABELS.PAGAMENTOS },
-  { to: '/diploma', label: APP_LABELS.GERAR_DIPLOMA },
+  { to: '/painel-controle', label: APP_LABELS.PAINEL_CONTROLE, Icon: FaChartBar },
+  { to: '/alunos', label: APP_LABELS.ALUNOS, Icon: MdPeople },
+  { to: '/aulas', label: APP_LABELS.AULAS, Icon: FaBook },
+  { to: '/pagamentos', label: APP_LABELS.PAGAMENTOS, Icon: MdPayment },
+  { to: '/diploma', label: APP_LABELS.GERAR_DIPLOMA, Icon: MdVerified },
 ]
 
 export function Sidebar() {
   const location = useLocation()
 
   return (
-    <aside className="w-64 h-screen bg-gray-800 border-r border-gray-700 flex flex-col justify-between p-4">
+    <aside className="w-64 h-screen bg-gray-950 border-r border-gray-900 flex flex-col justify-between p-6 shadow-2xl">
       <div className="flex flex-col w-full">
-        <div className="flex items-center space-x-3 mb-8 border-b border-gray-700 pb-4">
-          <img
-            src="/src/assets/logoPrincipalRedondo.png"
-            alt="Habilitado Via 240"
-            className="w-14 h-14 object-cover rounded-full bg-transparent"
-          />
-          <span className="text-xl font-bold text-white tracking-wider">
-            HABILITADOS
-          </span>
-        </div>
+        <Link to="/painel-controle">
+          <div className="flex flex-col items-center mb-8 border-b border-gray-800 pb-6">
+            <img
+              src="/src/assets/logoPrincipalRedondo.png"
+              alt="Habilitado Via 240"
+              className="w-16 h-16 object-cover rounded-full bg-transparent ring-4 ring-blue-500/50 mb-3 transition-transform hover:scale-105"
+            />
 
-        <nav className="flex flex-col gap-2 w-full">
-          {links.map((link) => (
-            <Link
-              key={link.to}
-              to={link.to}
-              className={clsx(
-                'px-4 py-3 rounded-lg font-medium transition text-left text-bse',
-                location.pathname === link.to
-                  ? 'bg-blue-600 text-white shadow-md'
-                  : 'text-gray-300 hover:bg-gray-700 hover:text-white'
-              )}
-            >
-              {link.label}
-            </Link>
-          ))}
+            <span className="text-sm font-semibold text-gray-200 tracking-wider uppercase text-center">
+              TREINAMENTOS PARA
+            </span>
+            <span className="text-lg font-extrabold text-blue-400 tracking-widest uppercase text-center mt-0.5">
+              HABILITADOS
+            </span>
+          </div>
+        </Link>
+
+        <nav className="flex flex-col gap-3 w-full">
+          {links.map((link) => {
+            const Icon = link.Icon;
+            const isActive = location.pathname === link.to;
+
+            return (
+              <Link
+                key={link.to}
+                to={link.to}
+                className={clsx(
+                  'flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-md transition-all duration-200',
+
+                  isActive
+                    ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/30'
+                    : 'text-gray-400 hover:bg-gray-800 hover:text-blue-400'
+                )}
+              >
+                <Icon className="w-5 h-5" />
+                <span>{link.label}</span>
+              </Link>
+            )
+          })}
         </nav>
       </div>
 
@@ -51,9 +66,10 @@ export function Sidebar() {
           localStorage.clear()
           window.location.href = '/'
         }}
-        className="w-full bg-red-400 text-white font-semibold py-2 rounded-lg hover:bg-red-700 transition"
+        className="w-full bg-transparent border border-red-500 text-red-500 font-semibold py-3 rounded-xl hover:bg-red-500 hover:text-white transition-all duration-200 flex items-center justify-center space-x-2"
       >
-        {APP_LABELS.BUTTON_SAIR}
+        <MdExitToApp className="w-5 h-5" />
+        <span>{APP_LABELS.BUTTON_SAIR}</span>
       </Button>
     </aside>
   )

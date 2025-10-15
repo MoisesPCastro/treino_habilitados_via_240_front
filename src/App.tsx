@@ -2,7 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import type { JSX } from 'react'
 
 import Login from './pages/Login'
-import Dashboard from './pages/Dashboard'
+import PainelControle from './pages/PainelControle'
 import Aulas from './pages/aulas/Listar'
 import Pagamentos from './pages/pagamentos/Listar'
 
@@ -31,7 +31,7 @@ export default function App() {
             </Protected>
           }
         >
-          <Route path="painel-controle" element={<Dashboard />} />
+          <Route path="painel-controle" element={<PainelControle />} />
           <Route path="aulas" element={<Aulas />} />
           <Route path="/criar/aulas" element={<CrearAulas />} />
           <Route path="alunos" element={<Alunos />} />

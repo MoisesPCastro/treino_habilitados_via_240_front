@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom';
+import { FaChartBar } from 'react-icons/fa';
+
 import { api } from '../lib/api'
 import { Card } from '../components/Card'
 
-export default function Dashboard() {
+export default function PainelControle() {
   const [totais, setTotais] = useState({
     alunos: 0,
     aulasHoje: 0,
@@ -41,13 +44,30 @@ export default function Dashboard() {
 
   return (
     <div className="max-w-5xl mx-auto p-6">
-      <h1 className="text-3xl font-bold mb-10 text-gray-700 text-center md:text-left">📊 Painel de Controle</h1>
 
-      {/* Grid com 3 colunas, usando o Card importado */}
+      <div className="max-w-5xl mx-auto p-6">
+
+        <h1 className="text-4xl font-extrabold mb-12 text-gray-800 text-center">
+
+          <span className="flex items-center justify-center space-x-3">
+            <FaChartBar className="w-8 h-8 text-blue-600" />
+
+            <span className="ml-2">Painel de Controle</span>
+          </span>
+        </h1>
+
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card title="Alunos Cadastrados" value={totais.alunos} color="blue" />
-        <Card title="Aulas de Hoje" value={totais.aulasHoje} color="green" />
-        <Card title="Pagamentos Pendentes" value={totais.pendentes} color="red" />
+        <Link to="/alunos">
+          <Card title="Alunos Cadastrados" value={totais.alunos} color="blue" />
+        </Link>
+        <Link to="/aulas">
+          <Card title="Aulas de Hoje" value={totais.aulasHoje} color="green" />
+        </Link>
+        <Link to="/pagamentos">
+          <Card title="Pagamentos Pendentes" value={totais.pendentes} color="red" />
+        </Link>
       </div>
     </div>
   )

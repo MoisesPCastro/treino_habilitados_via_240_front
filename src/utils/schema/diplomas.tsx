@@ -12,7 +12,7 @@ export const diplomaSchema = z.object({
     logoUrl: z.string().url('Deve ser uma URL válida para o logo.').or(z.literal(''))
         .optional(),
 
-    textoHonra: z.string().optional(),
+    textoHonra: z.string(),
 });
 
 export type FormFieldsDiploma = z.infer<typeof diplomaSchema>;

@@ -15,4 +15,6 @@ export const APP_LABELS = {
     // Textos de Status
     STATUS_LOADING: 'Carregando os dados, aguarde...',
     STATUS_ERROR: 'Erro ao carregar os dados',
+
+    TEXTO_CERTIFICADO_PADRAO: 'Certificamos que, pelo seu excelente desempenho, dedicação e aperfeiçoamento das técnicas de direção defensiva e evasiva, o(a) aluno(a) abaixo listado(a) concluiu com sucesso o curso de'
 };

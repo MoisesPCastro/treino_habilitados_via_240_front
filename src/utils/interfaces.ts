@@ -4,6 +4,7 @@ export interface IAluno {
   nome: string;
   categoriaCnh: TCategoriaCNH;
   telefone: string;
+  cpf: string
 }
 
 export interface IAula {
@@ -21,13 +22,20 @@ export interface IAula {
 }
 
 export interface IAlunos {
-    id: string;
-    nome: string;
-    categoriaCnh: string;
-    telefone: string;
-    email?: string;
-    status: string;
-    possuiPendencia: boolean;
-    aulasConcluidas: number;
-    totalAulas: number;
+  id: string;
+  nome: string;
+  cpf: string;
+  categoriaCnh: string;
+  telefone: string;
+  email?: string;
+  status: string;
+  possuiPendencia: boolean;
+  aulasConcluidas: number;
+  totalAulas: number;
+}
+
+export interface SelectedAlunoForMsg {
+  id: string
+  nome: string
+  telefone: string
 }

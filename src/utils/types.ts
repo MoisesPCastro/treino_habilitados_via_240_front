@@ -1,4 +1,5 @@
 export type TAulaStatus = 'concluida' | 'agendada' | 'cancelada';
+export type TFormaPagamentos = 'Credito'|'Debito'|'Pix'|'Avista';
 export type TCategoriaCNH = 'B' | 'D';
 
 export type TAula = {
@@ -7,10 +8,12 @@ export type TAula = {
 }
 
 export type TPagamentos = {
-  dataVencimento?: string
   valorPago: number
   valorTotal: number
   status: string
+  tipoPagamento: TFormaPagamentos,
+  dataVencimento?: string
+  dataValorPago: string
 }
 
 export type TAluno = {
@@ -22,6 +25,7 @@ export type TAluno = {
   status?: string
   email?: string
   numeroCNH?: string
+  possuiPendencia?: boolean
 }
 
 export type TAulasInfo = {

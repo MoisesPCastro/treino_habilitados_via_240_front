@@ -6,10 +6,11 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { api } from '../../lib/api'
 import { Button, Input } from '../../components'
 import type { IAlunos } from '../../utils/interfaces'
-import type { TPagamentos } from '../../utils/types'
+import type { TFormaPagamentos } from '../../utils/types'
 import { useAlert } from '../../context/useAlert'
-import type { FormFields } from '../../utils/schema/aulaSchema'
-import { pagamentoSchema } from '../../utils/schema/pagamentoSchema'
+
+import { pagamentoSchema, type FormFields } from '../../utils/schema/pagamentoSchema'
+
 
 export default function CadastrarPagamento() {
   const navigate = useNavigate()
@@ -20,7 +21,7 @@ export default function CadastrarPagamento() {
 
   const { showAlert } = useAlert();
 
-  const typePagamentos: TPagamentos[] = ['Credito', 'Debito', 'Pix', 'Avista'];
+  const typePagamentos: TFormaPagamentos[] = ['Credito', 'Debito', 'Pix', 'Avista'];
 
   const [searchParams] = useSearchParams()
   const alunoIdFromUrl = searchParams.get('alunoId') || ''
@@ -41,13 +42,12 @@ export default function CadastrarPagamento() {
       dataValorPago: '',
       tipoPagamento: [],
       status: 'pendente',
-    },
+    } as FormFields,
     mode: 'onBlur',
   })
 
   const selectedTipos = watch('tipoPagamento')
 
-  // 🔹 Buscar alunos
   useEffect(() => {
     const fetchStudents = async () => {
       try {
@@ -62,7 +62,6 @@ export default function CadastrarPagamento() {
     fetchStudents()
   }, [])
 
-  // 🔹 Submissão
   const onSubmit = async (data: FormFields) => {
     setIsSubmitting(true)
     setSubmitError(null)
@@ -102,7 +101,6 @@ export default function CadastrarPagamento() {
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-        {/* Aluno */}
         <div>
           <label className="block font-medium text-gray-700 mb-1">Aluno*</label>
           <select
@@ -121,21 +119,18 @@ export default function CadastrarPagamento() {
           {errors.alunoId && <p className="text-xs text-red-600">{errors.alunoId.message}</p>}
         </div>
 
-        {/* Valor Total */}
         <div>
           <label className="block font-medium text-gray-700 mb-1">Valor Total (R$)*</label>
-          <Input type="number" step="0.01" {...register('valorTotal')} />
+          <Input type="number" step="0.01" {...register('valorTotal', { valueAsNumber: true })} />
           {errors.valorTotal && <p className="text-xs text-red-600">{errors.valorTotal.message}</p>}
         </div>
 
-        {/* Valor Pago */}
         <div>
           <label className="block font-medium text-gray-700 mb-1">Valor Pago (R$)</label>
-          <Input type="number" step="0.01" {...register('valorPago')} />
+          <Input type="number" step="0.01" {...register('valorPago', { valueAsNumber: true })} />
           {errors.valorPago && <p className="text-xs text-red-600">{errors.valorPago.message}</p>}
         </div>
 
-        {/* Data de Vencimento */}
         <div>
           <label className="block font-medium text-gray-700 mb-1">Data de Vencimento*</label>
           <Input type="date" {...register('dataVencimento')} />
@@ -144,17 +139,15 @@ export default function CadastrarPagamento() {
           )}
         </div>
 
-        {/* ✅ Data do Pagamento */}
         <div>
           <label className="block font-medium text-gray-700 mb-1">Data do Pagamento</label>
           <Input type="date" {...register('dataValorPago')} />
         </div>
 
-        {/* ✅ Tipos de Pagamento */}
         <div>
           <label className="block font-medium text-gray-700 mb-1">Tipo de Pagamento*</label>
           <div className="flex flex-wrap gap-3">
-            {typePagamentos.map((tipo: TPagamentos) => (
+            {typePagamentos.map((tipo) => (
               <label
                 key={tipo}
                 className={`flex items-center gap-2 border rounded-lg px-3 py-2 cursor-pointer transition ${selectedTipos.includes(tipo)
@@ -167,15 +160,14 @@ export default function CadastrarPagamento() {
                   value={tipo}
                   checked={selectedTipos.includes(tipo)}
                   onChange={(e) => {
-                    const value = e.target.value as FormFields['tipoPagamento'][number]
-
+                    const value = e.target.value as TFormaPagamentos
                     if (selectedTipos.includes(value)) {
                       setValue(
                         'tipoPagamento',
-                        selectedTipos.filter((t) => t !== value)
+                        selectedTipos.filter((t) => t !== value) as TFormaPagamentos[]
                       )
                     } else {
-                      setValue('tipoPagamento', [...selectedTipos, value])
+                      setValue('tipoPagamento', [...selectedTipos, value] as TFormaPagamentos[])
                     }
                   }}
                 />
@@ -188,7 +180,6 @@ export default function CadastrarPagamento() {
           )}
         </div>
 
-        {/* Status */}
         <div>
           <label className="block font-medium text-gray-700 mb-1">Status*</label>
           <select
